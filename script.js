@@ -323,16 +323,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openZao() {
         if (!detailModal) return;
+        const zaoDay = (d, date, title, rows, note) =>
+            `<div class="itin-day">
+                <div class="itin-when"><span class="itin-d">${d}</span><span class="itin-date">${date}</span><span class="itin-title">${title}</span></div>
+                <div class="itin-rows">` +
+            rows.map(([t, x]) => `<div class="itin-row">${t ? `<span class="itin-time">${t}</span>` : ''}<span class="itin-text">${x}</span></div>`).join('') +
+            (note ? `<div class="itin-day-note">※ ${note}</div>` : '') +
+            `</div></div>`;
         detailBody.innerHTML =
             `<div class="detail-head">
                 <span class="detail-flag">Japan · Zao Onsen</span>
                 <h2>Zao Ski Trip</h2>
                 <p class="detail-meta">2027.02.19 – 02.24 · 인천 ↔ 센다이</p>
              </div>
+             <section class="detail-sec"><h3>Schedule</h3>
+                <div class="itin-days">
+                    <div class="itin-split">
+                        ${zaoDay('제주항공', '인천 터미널1', '수하물 15kg', [
+                            ['2/19 출국', '<b>08:35</b> 인천 → <b>10:30</b> 센다이'],
+                            ['2/24 귀국', '<b>11:30</b> 센다이 → <b>14:40</b> 인천'],
+                        ], '7C1631 · 7C1632')}
+                        ${zaoDay('아시아나', '인천 터미널2', '수하물 23kg', [
+                            ['2/19 출국', '<b>09:35</b> 인천 → <b>11:45</b> 센다이'],
+                            ['2/24 귀국', '<b>12:45</b> 센다이 → <b>15:20</b> 인천'],
+                        ], 'OZ152 · OZ151')}
+                    </div>
+                    ${zaoDay('Day 2–5', '2/20 – 2/23 (토–화)', '스키', [
+                        ['', '상세 일정 추후 추가'],
+                    ])}
+                </div>
+             </section>
              <section class="detail-sec"><h3>Weather</h3><div class="wx" id="zaoWeather"></div></section>
-             <section class="detail-sec"><h3>Flights</h3>
-                <img class="detail-flight" src="image/zao-flight.jpg?v=38" alt="Incheon to Sendai flights, Feb 19 and Feb 24 2027">
-             </section>`;
+`;
         loadWeather(detailBody.querySelector('#zaoWeather'),
             { lat: 38.16, lng: 140.44, start: '2027-02-19', end: '2027-02-24', place: '자오온천', snow: true });
         detailModal.classList.add('open');

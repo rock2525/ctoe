@@ -1,3 +1,4 @@
 image/logo-raw.png
 _devserver.py
 image/gallery/_inbox/
+*.exe
