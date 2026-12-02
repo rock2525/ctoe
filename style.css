@@ -1613,6 +1613,23 @@ body::before {
         margin-left: 0;
         width: 100%;
     }
+
+    /* Zao schedule: keep time | content on one line, left aligned */
+    .itin-row.zao-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        text-align: left;
+    }
+
+    .zao-row .itin-time {
+        flex: 0 0 64px;
+        min-width: 64px;
+        text-align: left;
+    }
+
+    .zao-row .itin-text { text-align: left; }
 }
 
 /* ---------- Dive logbook ---------- */
