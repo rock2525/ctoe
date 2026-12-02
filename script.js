@@ -715,6 +715,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const zPointers = new Map();
     let zGesture = null;   // snapshot at gesture start
     let zMoved = false;
+    let zTap = false;      // set on a clean single-finger release; the click that follows closes
 
     const zApply = () => { zoomImg.style.transform = `translate(${ztx}px, ${zty}px) scale(${zs})`; };
     const zCenter = () => ({ x: innerWidth / 2, y: innerHeight / 2 });
@@ -767,9 +768,18 @@ document.addEventListener('DOMContentLoaded', () => {
         zPointers.delete(e.pointerId);
         if (zPointers.size) { zSnapshot(); return; }
         if (zs < 1.05) { zs = 1; ztx = 0; zty = 0; zApply(); }
-        if (!zMoved && e.type === 'pointerup') closeZoom();   // plain tap → back to normal
+        // Close on the click that follows a plain tap (not on pointerup): on phones the click
+        // fires after the release, and if the viewer were already hidden it would land on the
+        // image underneath and reopen it.
+        zTap = !zMoved && e.type === 'pointerup';
     };
     zoomView.addEventListener('pointerup', zEnd);
+    zoomView.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (zTap) closeZoom();
+        zTap = false;
+    });
     zoomView.addEventListener('pointercancel', zEnd);
     zoomView.addEventListener('wheel', (e) => {
         e.preventDefault();
