@@ -1640,6 +1640,93 @@ body::before {
     color: var(--text-muted);
 }
 
+/* Zao detail: inline place links, image grid, budget */
+.zao-row { align-items: center; min-height: 26px; }
+
+.itin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 10px 0 8px;
+    border-radius: 6px;
+    border: 1px solid;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    vertical-align: middle;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.itin-link svg { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
+
+/* Map place: warm amber */
+.itin-link.map {
+    color: #ffc46b;
+    background: rgba(255, 181, 71, 0.1);
+    border-color: rgba(255, 181, 71, 0.38);
+}
+.itin-link.map:hover { background: #ffb547; border-color: #ffb547; color: #1a1205; }
+
+/* External info page: soft violet */
+.itin-link.info {
+    color: #c9b8ff;
+    background: rgba(167, 139, 250, 0.12);
+    border-color: rgba(167, 139, 250, 0.4);
+}
+.itin-link.info:hover { background: #a78bfa; border-color: #a78bfa; color: #140d26; }
+
+.itin-split + .detail-list { margin-top: 16px; }
+
+.zao-list li { color: var(--text-color); }
+
+.zao-sub {
+    margin: 22px 0 10px;
+    color: var(--text-color);
+    font-size: 0.92rem;
+}
+
+.zao-sub:first-of-type { margin-top: 0; }
+
+.zao-route {
+    margin: 10px 0 18px;
+    line-height: 2.1 !important;
+    color: var(--text-color);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.zao-img {
+    display: block;
+    margin: 12px 0;
+}
+
+.zao-img img {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: #fff;
+}
+
+.zao-img.small { width: min(260px, 48%); }
+
+.zao-pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.zao-pages .zao-img { margin: 0; }
+
+.zao-budget td,
+.zao-budget td:nth-child(3) { text-align: right; white-space: nowrap; color: var(--text-color); font-weight: 400; font-size: 0.88rem; }
+.zao-budget tr.total td,
+.zao-budget tr.total td:last-child { color: #fff; font-weight: 700; font-family: inherit; font-size: 0.95rem; }
+.zao-budget td:first-child { text-align: left; }
+.zao-budget tr.head td { color: var(--text-muted); font-size: 0.78rem; font-weight: 400; }
+
 /* Local weather */
 .wx-now {
     display: flex;
@@ -3316,4 +3403,44 @@ footer {
 
 @media (max-width: 520px) {
     .pay-methods { grid-template-columns: 1fr; }
+}
+
+/* In-page image viewer (Zao detail images) */
+.zoom-view {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #02060c;
+    overflow: hidden;
+    touch-action: none;
+    cursor: zoom-out;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.zoom-view.open { display: flex; }
+
+.zoom-view img {
+    max-width: 100vw;
+    max-height: 100vh;
+    max-height: 100dvh;
+    object-fit: contain;
+    transform-origin: center center;
+    will-change: transform;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.zao-img { cursor: zoom-in; }
+
+@media (max-width: 560px) {
+    .zao-budget td,
+    .zao-budget td:nth-child(2),
+    .zao-budget td:nth-child(3) { font-size: 0.74rem; padding: 9px 3px; }
+    .zao-budget tr.total td,
+    .zao-budget tr.total td:last-child { font-size: 0.8rem; }
+    .zao-budget tr.head td { white-space: normal; font-size: 0.7rem; }
 }

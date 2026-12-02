@@ -323,38 +323,199 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openZao() {
         if (!detailModal) return;
+        const MAP = 'https://www.google.com/maps/place/';
+        const Z = {
+            hanare: MAP + 'HANARE/@38.1246824,140.3942002,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a4d0064dea46f:0x480f9513b02e866!8m2!3d38.1246824!4d140.3942002!16s%2Fg%2F11vwltf9qs',
+            yuriage: MAP + '%E3%83%95%E3%83%BC%E3%82%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%82%86%E3%82%8A%E3%81%82%E3%81%92%E9%A3%9F%E5%BD%A9%E9%A4%A8/@38.177836,140.9436874,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a2170a690fc9d:0x2e0fb907d318fb4c!8m2!3d38.177836!4d140.9436874!16s%2Fg%2F11jp3tn5rj',
+            p4: MAP + 'P+4+Zaochuo+Ropeway+Daiichi+Daini+Parking+Lot/@38.1647901,140.3957519,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a4b00408b92af:0x352365495bc1d363!8m2!3d38.1647901!4d140.3957519!16s%2Fg%2F11vwkc92_c',
+            p7: MAP + 'P+7+Omori+Parking+Lot/@38.1581669,140.3829882,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a4b4d0fb04ab9:0x35d1331b5934f14a!8m2!3d38.1581669!4d140.3829882!16s%2Fg%2F11qznsf22p',
+            liza: MAP + '%EC%9E%90%EC%98%A4+%EB%9D%BC%EC%9D%B4%EC%9E%90+%EC%9B%94%EB%93%9C/@38.124012,140.4053006,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a4ea878c3715f:0x8d49b3779d09daa3!8m2!3d38.124012!4d140.4053006!16s%2Fg%2F122q4v_v',
+            roman: MAP + '%EB%8B%A4%EC%9D%B4%EC%87%BC%EB%A1%9C%EB%A7%8C%EC%B9%B8/@38.5759081,140.5151334,17z/data=!3m1!4b1!4m6!3m5!1s0x5f895c2cb2f640e9:0xc6e92bf5a1bedea5!8m2!3d38.5759081!4d140.5151334!16s%2Fg%2F11c0xx9vhl',
+            ginzanP: MAP + '%E5%8F%A4%E5%B1%B1%E9%96%A3%E9%A7%90%E8%BB%8A%E5%A0%B4/@38.5709931,140.5298734,17z/data=!3m1!4b1!4m6!3m5!1s0x5f895d151e6bbe47:0xa8050870801a0447!8m2!3d38.5709931!4d140.5298734!16s%2Fg%2F11srl52r49',
+            ginzanso: MAP + '%EA%B8%B4%EC%9E%94%EC%86%8C/@38.5722719,140.5284019,17z/data=!3m1!4b1!4m6!3m5!1s0x5f895dd003648b29:0xe2b924b7f17001f0!8m2!3d38.5722719!4d140.5284019!16s%2Fg%2F1tcy8q05',
+            kokusai: MAP + '%EC%84%BC%EB%8B%A4%EC%9D%B4+%EA%B3%A0%EC%BF%A0%EC%82%AC%EC%9D%B4+%ED%98%B8%ED%85%94/@38.2569005,140.8777838,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a281657cc5d93:0xad2a2f481b05abc0!8m2!3d38.2569005!4d140.8777838!16s%2Fg%2F12396x41',
+            yakiniku: MAP + 'Toramaru+Sendai+Yakiniku+%26+Horumon+%E2%80%93+Kokubuncho+Branch/@38.2635063,140.870158,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a2995a7a08e3b:0x7c7c7fb8823894aa!8m2!3d38.2635063!4d140.870158!16s%2Fg%2F11s00g694j',
+            asaichi: MAP + '%EC%84%BC%EB%8B%A4%EC%9D%B4+%EC%95%84%EC%B9%A8%EC%8B%9C%EC%9E%A5/@38.258796,140.8786683,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a2817ec8affbd:0x1f7640ccd496b455!8m2!3d38.258796!4d140.8786683!16s%2Fg%2F120m1b18',
+            lunch1: MAP + 'Ryotei+Hamaya+-+Kawamachi+Terrace+Yuriage/@38.1796686,140.9475159,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a21105415b16f:0xdb1c23f900495def!8m2!3d38.1796686!4d140.9475159!16s%2Fg%2F1vzv3gyr',
+            rental: MAP + 'ROSSIGNOL+RENTAL+STATION/@38.1646199,140.3959429,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a4b00016aaa9d:0xd3d9f3e1a1246ee!8m2!3d38.1646199!4d140.3959429!16s%2Fg%2F11wxr9frm_',
+            kiraku: MAP + 'Hotel+Kiraku/@38.163385,140.3952364,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a4b0c8107e073:0xb53388db5d339a70!8m2!3d38.163385!4d140.3952364!16s%2Fg%2F1tlc__f6',
+            daikannon: 'https://maps.app.goo.gl/P2BdooCNWyvkRKQA9',
+            airport: 'https://m.blog.naver.com/linezero-_-/224404129633',
+            asaRest: 'https://m.blog.naver.com/linezero-_-/224403043870',
+            shuttleInfo: 'https://ginzan-artmuseum.com/shuttle/',
+            shuttleBook: 'https://www.ginzanonsen.jp/winter/2026/en/index.html',
+            c1P4: 'https://maps.app.goo.gl/PqtLiLNn7owHf2Yy6',
+            c1Rent: 'https://maps.app.goo.gl/n9MQUT5jDPuyYXZU9',
+            c1Lunch: 'https://maps.app.goo.gl/ptjs25q8KAVA4Up58',
+            c1Tea: 'https://maps.app.goo.gl/od8iUbGir8xLQvBh8',
+            c1P7: 'https://maps.app.goo.gl/V368G4VX6U991PYT6',
+            c3Lunch: 'https://maps.app.goo.gl/jo8YG4d4RsHEqoFd8',
+            c3Tea: 'https://maps.app.goo.gl/iY3Ff8BoBWGZ48DR7',
+        };
+        const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+        const OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>';
+        const INFO = ['airport', 'asaRest', 'shuttleInfo', 'shuttleBook'];
+        const L = (text, key) =>
+            `<a class="itin-link ${INFO.includes(key) ? 'info' : 'map'}" href="${Z[key]}" target="_blank" rel="noopener">${INFO.includes(key) ? OUT : PIN}${text}</a>`;
         const zaoDay = (d, date, title, rows, note) =>
             `<div class="itin-day">
                 <div class="itin-when"><span class="itin-d">${d}</span><span class="itin-date">${date}</span><span class="itin-title">${title}</span></div>
                 <div class="itin-rows">` +
-            rows.map(([t, x]) => `<div class="itin-row">${t ? `<span class="itin-time">${t}</span>` : ''}<span class="itin-text">${x}</span></div>`).join('') +
+            rows.map(([t, x]) => `<div class="itin-row zao-row"><span class="itin-time">${t}</span><span class="itin-text">${x}</span></div>`).join('') +
             (note ? `<div class="itin-day-note">※ ${note}</div>` : '') +
             `</div></div>`;
+        const img = (src, alt, small) =>
+            `<a class="zao-img${small ? ' small' : ''}" href="image/zao/${src}" target="_blank" rel="noopener"><img src="image/zao/${src}" alt="${alt}" loading="lazy"></a>`;
+        const list = (items) => `<ul class="detail-list zao-list">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+        const sub = (t) => `<p class="zao-sub">${t}</p>`;
+        const route = (t) => `<p class="zao-route">${t}</p>`;
+
         detailBody.innerHTML =
             `<div class="detail-head">
                 <span class="detail-flag">Japan · Zao Onsen</span>
                 <h2>Zao Ski Trip</h2>
-                <p class="detail-meta">2027.02.19 – 02.24 · 인천 ↔ 센다이</p>
+                <p class="detail-meta">2027.02.19 (금) – 02.24 (수) · 인천 ↔ 센다이</p>
              </div>
+
+             <section class="detail-sec"><h3>Flights</h3>
+                <div class="itin-split">
+                    ${zaoDay('제주항공', '인천 터미널1', '수하물 15kg', [
+                        ['2/19 출국', '<b>08:35</b> 인천 → <b>10:30</b> 센다이'],
+                        ['2/24 귀국', '<b>11:30</b> 센다이 → <b>14:40</b> 인천'],
+                    ], '7C1631 · 7C1632')}
+                    ${zaoDay('아시아나', '인천 터미널2', '수하물 23kg', [
+                        ['2/19 출국', '<b>09:35</b> 인천 → <b>11:45</b> 센다이'],
+                        ['2/24 귀국', '<b>12:45</b> 센다이 → <b>15:20</b> 인천'],
+                    ], 'KE2195 · KE2196')}
+                </div>
+                ${list(['센다이 공항 ' + L('정보', 'airport')])}
+             </section>
+
+             <section class="detail-sec"><h3>Budget</h3>
+                <table class="detail-table zao-budget">
+                    <tr class="head"><td>항목</td><td>총액</td><td>나머지 (6명)</td><td>오세 (1명)</td></tr>
+                    <tr><td>항공권</td><td></td><td>450,000</td><td>450,000</td></tr>
+                    <tr><td>차렌트</td><td>1,000,000</td><td>160,000</td><td>40,000</td></tr>
+                    <tr><td>숙박 (하나레)</td><td>2,348,287</td><td>335,470</td><td>335,470</td></tr>
+                    <tr><td>숙박 (키라쿠)</td><td>2,678,177</td><td>446,360</td><td>-</td></tr>
+                    <tr><td>숙박 (고쿠사)</td><td>270,099</td><td>45,020</td><td>-</td></tr>
+                    <tr><td>리프트</td><td></td><td>220,000</td><td>-</td></tr>
+                    <tr><td>장비 렌탈</td><td></td><td>150,000</td><td>-</td></tr>
+                    <tr><td>회비</td><td>3,150,000</td><td>500,000</td><td>150,000</td></tr>
+                    <tr class="total"><td>합계</td><td></td><td>2,306,850</td><td>975,470</td></tr>
+                </table>
+             </section>
+
              <section class="detail-sec"><h3>Schedule</h3>
                 <div class="itin-days">
-                    <div class="itin-split">
-                        ${zaoDay('제주항공', '인천 터미널1', '수하물 15kg', [
-                            ['2/19 출국', '<b>08:35</b> 인천 → <b>10:30</b> 센다이'],
-                            ['2/24 귀국', '<b>11:30</b> 센다이 → <b>14:40</b> 인천'],
-                        ], '7C1631 · 7C1632')}
-                        ${zaoDay('아시아나', '인천 터미널2', '수하물 23kg', [
-                            ['2/19 출국', '<b>09:35</b> 인천 → <b>11:45</b> 센다이'],
-                            ['2/24 귀국', '<b>12:45</b> 센다이 → <b>15:20</b> 인천'],
-                        ], 'OZ152 · OZ151')}
-                    </div>
-                    ${zaoDay('Day 2–5', '2/20 – 2/23 (토–화)', '스키', [
-                        ['', '상세 일정 추후 추가'],
+                    ${zaoDay('Day 1', '2/19 (금)', '도착 · 하나레', [
+                        ['11:30', '차 수령 (선발대)'],
+                        ['13:00', L('점심', 'lunch1')],
+                        ['14:00', L('장보기', 'yuriage')],
+                        ['17:30', L('체크인', 'hanare') + ' (하나레)'],
+                        ['', '셀프 저녁'],
+                    ])}
+                    ${zaoDay('Day 2', '2/20 (토)', '자오온천 스키장', [
+                        ['09:00', L('자오 P4', 'p4')],
+                        ['09:00', L('렌탈', 'rental')],
+                        ['16:00', L('자오 P7', 'p7')],
+                        ['17:00', '외식 저녁'],
+                    ])}
+                    ${zaoDay('Day 3', '2/21 (일)', '라이자월드 · 긴잔온천', [
+                        ['06:00', '오세 출발'],
+                        ['10:00', '체크아웃'],
+                        ['', L('라이자월드', 'liza')],
+                        ['14:00', '이동'],
+                        ['15:00', L('체크인', 'kiraku') + ' (키라쿠)'],
+                        ['16:40', L('긴잔 주차', 'ginzanP')],
+                        ['17:00', '셔틀'],
+                        ['17:30', L('소바', 'roman')],
+                        ['19:30', L('셔틀 막차', 'ginzanso')],
+                    ])}
+                    ${zaoDay('Day 4', '2/22 (월)', '자오온천 스키장', [
+                        ['', '자오 스키장 도보'],
+                        ['', '셀프 저녁'],
+                    ])}
+                    ${zaoDay('Day 5', '2/23 (화)', '센다이', [
+                        ['09:00', '산책'],
+                        ['11:00', '체크아웃'],
+                        ['', '가는 길 무계획 점심'],
+                        ['14:00', L('대관음', 'daikannon')],
+                        ['15:00', L('체크인', 'kokusai') + ' (고쿠사)'],
+                        ['15:30', '자유시간'],
+                        ['18:00', L('야키니쿠', 'yakiniku')],
+                    ])}
+                    ${zaoDay('Day 6', '2/24 (수)', '귀국', [
+                        ['08:00', L('아침시장', 'asaichi')],
+                        ['09:00', '체크아웃'],
+                        ['09:30', '제주팀 드랍'],
+                        ['10:00', '차 반납'],
                     ])}
                 </div>
              </section>
-             <section class="detail-sec"><h3>Weather</h3><div class="wx" id="zaoWeather"></div></section>
-`;
+
+             <section class="detail-sec"><h3>자오온센리조트 스키장</h3>
+                ${sub('1. 전체맵')}
+                ${list(['1일차 코스 : 빨강 → 보라 → 파랑'])}
+                ${img('course-day1.jpg', '1일차 코스')}
+                ${route(L('P4 주차', 'c1P4') + ' → ' + L('렌탈', 'c1Rent') + ' → 3번 → 12번 → 17번 → 2번 → 정상 → 오세랑 ' + L('점심', 'c1Lunch') + ' → 유토피아 → 쿠로히메 → ' + L('티타임', 'c1Tea') + ' → 39번 → 2번 → 유토피아 → 오모리 → ' + L('P7 접선', 'c1P7'))}
+                ${list(['3일차 코스 : 빨강 → 보라 → 파랑 → 연두'])}
+                ${img('course-day3.jpg', '3일차 코스')}
+                ${route('도보 3번 → 12번 → 츄오 → 35번 → 33번 → 12번 → 17번 → ' + L('점심', 'c3Lunch') + ' → 2번 → 정상 → 유토피아 → 20번 → 오히라 → 4번 → 33번 → ' + L('티타임', 'c3Tea') + ' → 12번 → 17번 → 유토피아 → 햐쿠만인 → 쿠로히메 → 아스트라 → 1번 마무리')}
+                ${sub('2. 코스맵')}
+                ${img('course-map.jpg', '코스맵')}
+                ${sub('3. 로프웨이 스테이션 : 오세 참고')}
+                ${img('ropeway.jpg', '로프웨이 스테이션')}
+                ${sub('4. 스키장 정보')}
+                <div class="zao-pages">${img('zao-info-1.jpg', '스키장 정보 1', true)}${img('zao-info-2.jpg', '스키장 정보 2', true)}</div>
+                ${list(['리프트권 : 9,000엔', '주차비 : 하루 1,000엔', '수빙라이트업 (야간로프웨이) : 4,600엔'])}
+             </section>
+
+             <section class="detail-sec"><h3>자오 라이자월드 스키장</h3>
+                ${sub('1. 전체맵')}
+                ${img('liza-course.jpg', '라이자월드 전체맵', true)}
+                ${sub('2. 스키장 정보')}
+                <div class="zao-pages">${img('liza-info-1.jpg', '스키장 정보 1', true)}${img('liza-info-2.jpg', '스키장 정보 2', true)}</div>
+                ${list(['리프트권 : 5,000엔', '주차비 : 하루 1,000엔'])}
+             </section>
+
+             <section class="detail-sec"><h3>참고</h3>
+                ${list([
+                    '공항 내 ATM : 게이트 기준 오른쪽 끝 / 1층',
+                    '트래블월렛은 AEON 출금 가능',
+                    '렌트는 국내선 도착 카운터에서 전화',
+                    '아침시장 밥집 ' + L('정보', 'asaRest'),
+                    '자오 가이드맵',
+                ])}
+                ${img('guide-map-1.jpg', '자오 가이드맵')}
+                ${list(['자오 상점맵'])}
+                ${img('shop-map-1.jpg', '자오 상점맵')}
+             </section>
+
+             <section class="detail-sec"><h3>저녁 장보기</h3>
+                ${list([
+                    '1일차 저녁 : 고기, 라면',
+                    '4일차 저녁 : 부대찌개, 햄구이',
+                    '아침 먹을 것들 : 빵, 우유, 커피, 버터, 잼',
+                    '간식 : 과일, 에너지젤, 과자, 사탕, 초콜렛',
+                    '음주류 : 물, 음료, 소주, 맥주',
+                ])}
+             </section>
+
+             <section class="detail-sec"><h3>긴잔온천 셔틀</h3>
+                ${list([L('정보', 'shuttleInfo') + ' : 20분 간격 / 10분 탑승', L('예약', 'shuttleBook') + ' : 인당 1,200엔 / 사전예약 필수'])}
+             </section>
+
+             <section class="detail-sec"><h3>한국에서 챙겨갈 것</h3>
+                ${list(['라면, 햇반, 김치, 기본양념, 고추장'])}
+             </section>
+
+             <section class="detail-sec"><h3>개설식 회의</h3>
+                ${list(['선발대 차량 인수 건', '첫날 야간 수빙라이트업 볼지말지', '오세 일정', '1차 회비'])}
+             </section>
+
+             <section class="detail-sec"><h3>Weather</h3><div class="wx" id="zaoWeather"></div></section>`;
+
         loadWeather(detailBody.querySelector('#zaoWeather'),
             { lat: 38.16, lng: 140.44, start: '2027-02-19', end: '2027-02-24', place: '자오온천', snow: true });
         detailModal.classList.add('open');
@@ -541,6 +702,96 @@ document.addEventListener('DOMContentLoaded', () => {
         detailModal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
         detailOpen = null;
+    }
+
+    /* ---------- In-page image viewer (tap to open/close, pinch / wheel to zoom, drag to pan) ---------- */
+    const zoomView = document.createElement('div');
+    zoomView.className = 'zoom-view';
+    zoomView.setAttribute('aria-hidden', 'true');
+    zoomView.innerHTML = '<img alt="">';
+    document.body.appendChild(zoomView);
+    const zoomImg = zoomView.querySelector('img');
+    let zs = 1, ztx = 0, zty = 0;
+    const zPointers = new Map();
+    let zGesture = null;   // snapshot at gesture start
+    let zMoved = false;
+
+    const zApply = () => { zoomImg.style.transform = `translate(${ztx}px, ${zty}px) scale(${zs})`; };
+    const zCenter = () => ({ x: innerWidth / 2, y: innerHeight / 2 });
+    function zSnapshot() {
+        const pts = [...zPointers.values()];
+        const mid = pts.length > 1
+            ? { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 } : { x: pts[0].x, y: pts[0].y };
+        const dist = pts.length > 1 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0;
+        zGesture = { s: zs, tx: ztx, ty: zty, mid, dist, n: pts.length };
+    }
+    function openZoom(src, alt) {
+        zs = 1; ztx = 0; zty = 0; zApply();
+        zoomImg.src = src; zoomImg.alt = alt || '';
+        zoomView.classList.add('open');
+        zoomView.setAttribute('aria-hidden', 'false');
+    }
+    function closeZoom() {
+        zoomView.classList.remove('open');
+        zoomView.setAttribute('aria-hidden', 'true');
+    }
+    zoomView.addEventListener('pointerdown', (e) => {
+        try { zoomView.setPointerCapture(e.pointerId); } catch (err) { /* synthetic or lost pointer */ }
+        zPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (zPointers.size === 1) zMoved = false;
+        else zMoved = true;   // a second finger is never a tap
+        zSnapshot();
+    });
+    zoomView.addEventListener('pointermove', (e) => {
+        if (!zPointers.has(e.pointerId)) return;
+        zPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const pts = [...zPointers.values()];
+        const g = zGesture, c = zCenter();
+        if (pts.length > 1 && g.n > 1) {
+            const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+            const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            zs = Math.min(6, Math.max(1, g.s * dist / g.dist));
+            // keep the image point under the start midpoint under the fingers
+            const ux = (g.mid.x - c.x - g.tx) / g.s, uy = (g.mid.y - c.y - g.ty) / g.s;
+            ztx = mid.x - c.x - zs * ux;
+            zty = mid.y - c.y - zs * uy;
+        } else if (pts.length === 1) {
+            const dx = pts[0].x - g.mid.x, dy = pts[0].y - g.mid.y;
+            if (Math.hypot(dx, dy) > 6) zMoved = true;
+            if (zs > 1) { ztx = g.tx + dx; zty = g.ty + dy; }
+        }
+        zApply();
+    });
+    const zEnd = (e) => {
+        if (!zPointers.has(e.pointerId)) return;
+        zPointers.delete(e.pointerId);
+        if (zPointers.size) { zSnapshot(); return; }
+        if (zs < 1.05) { zs = 1; ztx = 0; zty = 0; zApply(); }
+        if (!zMoved && e.type === 'pointerup') closeZoom();   // plain tap → back to normal
+    };
+    zoomView.addEventListener('pointerup', zEnd);
+    zoomView.addEventListener('pointercancel', zEnd);
+    zoomView.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const c = zCenter(), s0 = zs;
+        zs = Math.min(6, Math.max(1, zs * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+        const ux = (e.clientX - c.x - ztx) / s0, uy = (e.clientY - c.y - zty) / s0;
+        ztx = e.clientX - c.x - zs * ux;
+        zty = e.clientY - c.y - zs * uy;
+        if (zs === 1) { ztx = 0; zty = 0; }
+        zApply();
+    }, { passive: false });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && zoomView.classList.contains('open')) { e.stopImmediatePropagation(); closeZoom(); }
+    }, true);
+
+    if (detailModal) {
+        detailBody.addEventListener('click', (e) => {
+            const a = e.target.closest('.zao-img');
+            if (!a) return;
+            e.preventDefault();
+            openZoom(a.getAttribute('href'), a.querySelector('img')?.alt);
+        });
     }
 
     if (detailModal) {
