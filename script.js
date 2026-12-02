@@ -330,8 +330,8 @@ document.addEventListener('DOMContentLoaded', () => {
             p4: MAP + 'P+4+Zaochuo+Ropeway+Daiichi+Daini+Parking+Lot/@38.1647901,140.3957519,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a4b00408b92af:0x352365495bc1d363!8m2!3d38.1647901!4d140.3957519!16s%2Fg%2F11vwkc92_c',
             p7: MAP + 'P+7+Omori+Parking+Lot/@38.1581669,140.3829882,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a4b4d0fb04ab9:0x35d1331b5934f14a!8m2!3d38.1581669!4d140.3829882!16s%2Fg%2F11qznsf22p',
             liza: MAP + '%EC%9E%90%EC%98%A4+%EB%9D%BC%EC%9D%B4%EC%9E%90+%EC%9B%94%EB%93%9C/@38.124012,140.4053006,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a4ea878c3715f:0x8d49b3779d09daa3!8m2!3d38.124012!4d140.4053006!16s%2Fg%2F122q4v_v',
-            roman: MAP + '%EB%8B%A4%EC%9D%B4%EC%87%BC%EB%A1%9C%EB%A7%8C%EC%B9%B8/@38.5759081,140.5151334,17z/data=!3m1!4b1!4m6!3m5!1s0x5f895c2cb2f640e9:0xc6e92bf5a1bedea5!8m2!3d38.5759081!4d140.5151334!16s%2Fg%2F11c0xx9vhl',
-            ginzanP: MAP + '%E5%8F%A4%E5%B1%B1%E9%96%A3%E9%A7%90%E8%BB%8A%E5%A0%B4/@38.5709931,140.5298734,17z/data=!3m1!4b1!4m6!3m5!1s0x5f895d151e6bbe47:0xa8050870801a0447!8m2!3d38.5709931!4d140.5298734!16s%2Fg%2F11srl52r49',
+            soba: 'https://maps.google.com?q=%EC%9D%B4%EC%A6%88%EB%85%B8%ED%95%98%EB%82%98%20440%20Ginzanshinhata,%20Obanazawa,%20Yamagata%20999-4333%20%EC%9D%BC%EB%B3%B8&ftid=0x5f895ddac738cd51:0x761c5ca78f3c182a&entry=gps',
+            ginzanP: 'https://maps.app.goo.gl/Gy2f4psQEycAwsnu9',
             ginzanso: MAP + '%EA%B8%B4%EC%9E%94%EC%86%8C/@38.5722719,140.5284019,17z/data=!3m1!4b1!4m6!3m5!1s0x5f895dd003648b29:0xe2b924b7f17001f0!8m2!3d38.5722719!4d140.5284019!16s%2Fg%2F1tcy8q05',
             kokusai: MAP + '%EC%84%BC%EB%8B%A4%EC%9D%B4+%EA%B3%A0%EC%BF%A0%EC%82%AC%EC%9D%B4+%ED%98%B8%ED%85%94/@38.2569005,140.8777838,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a281657cc5d93:0xad2a2f481b05abc0!8m2!3d38.2569005!4d140.8777838!16s%2Fg%2F12396x41',
             yakiniku: MAP + 'Toramaru+Sendai+Yakiniku+%26+Horumon+%E2%80%93+Kokubuncho+Branch/@38.2635063,140.870158,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a2995a7a08e3b:0x7c7c7fb8823894aa!8m2!3d38.2635063!4d140.870158!16s%2Fg%2F11s00g694j',
@@ -429,7 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         ['15:00', L('체크인 · 키라쿠', 'kiraku')],
                         ['16:40', L('긴잔 주차', 'ginzanP')],
                         ['17:00', '셔틀'],
-                        ['17:30', L('소바', 'roman')],
+                        ['17:30', L('소바', 'soba')],
                         ['19:30', L('셔틀 막차', 'ginzanso')],
                     ])}
                     ${zaoDay('Day 4', '2/22 (월)', '자오온천 스키장', [
