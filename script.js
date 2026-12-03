@@ -365,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
             (note ? `<div class="itin-day-note">※ ${note}</div>` : '') +
             `</div></div>`;
         const img = (src, alt, small) =>
-            `<a class="zao-img${small ? ' small' : ''}" href="image/zao/${src}" target="_blank" rel="noopener"><img src="image/zao/${src}" alt="${alt}" loading="lazy"></a>`;
+            `<a class="zao-img${small ? ' small' : ''}" href="image/zao/${src}?v=2" target="_blank" rel="noopener"><img src="image/zao/${src}?v=2" alt="${alt}" loading="lazy"></a>`;
         const list = (items) => `<ul class="detail-list zao-list">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
         const sub = (t) => `<p class="zao-sub">${t}</p>`;
         const route = (t) => `<p class="zao-route">${t}</p>`;
@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${sub('1. 전체맵')}
                 ${img('liza-course.jpg', '라이자월드 전체맵', true)}
                 ${sub('2. 스키장 정보')}
-                <div class="zao-pages">${img('liza-info-1.jpg', '스키장 정보 1', true)}${img('liza-info-2.jpg', '스키장 정보 2', true)}</div>
+                ${img('liza-info-1.jpg', '스키장 정보 1')}${img('liza-info-2.jpg', '스키장 정보 2')}
                 ${list(['리프트권 : 5,000엔', '주차비 : 하루 1,000엔'])}
              </section>
 
